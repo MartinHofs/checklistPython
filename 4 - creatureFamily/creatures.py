@@ -21,7 +21,7 @@
 #   What it Does: One loop over a list of mixed creatures, adding up each creature's attack(). Returns 0 for an empty list.
 #   Results: A function, not a method
 
-class Creature:
+class Creature: # Base class for all creatures
     species = "creature"
 
     def __init__(self, name, health):
@@ -40,7 +40,7 @@ class Creature:
     def is_alive(self):
         return self.health > 0
 
-class Goblin(Creature):
+class Goblin(Creature): # A subclass of Creature
     species = "goblin"
 
     def __init__(self, name):
@@ -49,7 +49,7 @@ class Goblin(Creature):
     def attack(self):
         return 4
 
-class Dragon(Creature):
+class Dragon(Creature): # A subclass of Creature
     species = "dragon"
 
     def __init__(self, name):
@@ -62,13 +62,13 @@ class Dragon(Creature):
     def describe(self):
         return super().describe() + f", breathing {self.breath}"
 
-class Slime(Creature):
+class Slime(Creature): # A subclass of Creature
     species = "slime"
 
     def __init__(self, name):
         super().__init__(name, 8)
 
-def total_attack(creatures):
+def total_attack(creatures): # Function to calculate total attack of a list of creatures
     total = 0
     for creature in creatures:
         total += creature.attack()
@@ -85,14 +85,14 @@ def main():
         Dragon("Smaug"),
         Slime("Blob"),
         Goblin("Snik")
-    ]
+    ] # This is a list of mixed creatures
 
-    for creature in party:
+    for creature in party: # Each Creature in the party, print its description and attack
         print(f"{creature.describe()} attacks for {creature.attack()}")
 
-    print(f"Total attack: {total_attack(party)}")
+    print(f"Total attack: {total_attack(party)}") # This is the total attack of the party
 
-    # Damage the dragon
+    # Damage the dragon for 30, print its description again
     party[1].take_damage(30)
     print(party[1].describe())
 
