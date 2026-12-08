@@ -1,26 +1,3 @@
-# classes and functions for the creature family
-# Creature(name, health)
-#   Base class. Stores name and health. Has the class attribute species = "creature".
-#   Instance attributes: name, health
-# Creature.attack()
-#   Returns 1.	
-# Creature.describe()
-#   Returns NAME the SPECIES (HEALTH HP), for example Thing the creature (10 HP).	Uses self.species
-# Creature.take_damage(amount)
-#   Lowers health by amount. Health never goes below 0.	
-# Creature.is_alive()
-#   True when health is above 0.	
-# Goblin(name)
-#   Species "goblin". Health 20, set by calling super().__init__. attack() returns 4.	Constructor takes only a name
-# Dragon(name)
-#   Species "dragon".
-#   Health 100 through super().__init__, plus a new attribute breath = "fire". attack() returns 20. describe() returns the base description plus , breathing fire.	describe calls super().describe()
-# Slime(name)
-#   Species "slime". Health 8 through super().__init__. Does not define attack, so the base attack of 1 is used.	
-# total_attack(creatures)
-#   What it Does: One loop over a list of mixed creatures, adding up each creature's attack(). Returns 0 for an empty list.
-#   Results: A function, not a method
-
 class Creature: # Base class for all creatures
     species = "creature"
 
@@ -73,11 +50,6 @@ def total_attack(creatures): # Function to calculate total attack of a list of c
     for creature in creatures:
         total += creature.attack()
     return total
-
-# The demonstration in main()
-# Build a party of two goblins, a dragon and a slime. Print each creature's description and attack, then the total attack, as in the sample run.
-# Damage the dragon for 30, print its description again, and print a goblin's health to show that damage to one creature does not change another.
-# End the file with the main guard.
 
 def main():
     party = [

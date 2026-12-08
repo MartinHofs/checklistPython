@@ -6,7 +6,7 @@ def add_entry(path, place, gold):
 
 def read_entries(path): # Reads the journal entries from the file at the given path and returns a list of tuples containing the place and gold amount for each entry. If the file does not exist, it returns an empty list.
     try:
-        with open(path, "r") as f:
+        with open(path, "r") as f: # Triggers the FileNotFoundError if the file isn't in the current path.
             entries = []
             for line in f:
                 place, gold = line.strip().split(",")

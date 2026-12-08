@@ -4,7 +4,7 @@ import os
 
 def create_table(db_path): # This function creates a table named "heroes" in the SQLite database specified by db_path. The table has four columns: id (an integer primary key), name (text), role (text), and level (integer). If the table already exists, it will not be created again.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This creates the base for the heroes table
         cursor.execute(
             """
             CREATE TABLE IF NOT EXISTS heroes (
@@ -19,7 +19,7 @@ def create_table(db_path): # This function creates a table named "heroes" in the
 
 def add_hero(db_path, name, role, level): # This function adds a new hero to the "heroes" table in the SQLite database specified by db_path. It takes the hero's name, role, and level as parameters and inserts them into the table. The id column is automatically generated as it is defined as an integer primary key.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This inserts a value into the heroes table
         cursor.execute(
             "INSERT INTO heroes (name, role, level) VALUES (?, ?, ?)",
             (name, role, level),
@@ -28,7 +28,7 @@ def add_hero(db_path, name, role, level): # This function adds a new hero to the
 
 def heroes_by_level(db_path): # This function retrieves all heroes from the "heroes" table in the SQLite database specified by db_path, sorted by their level in descending order. If two heroes have the same level, they are sorted by name in ascending order. The function returns a list of tuples, where each tuple contains the hero's name, role, and level.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This retrieves info in the database
         cursor.execute(
             "SELECT name, role, level FROM heroes ORDER BY level DESC, name ASC"
         )
@@ -36,7 +36,7 @@ def heroes_by_level(db_path): # This function retrieves all heroes from the "her
 
 def heroes_in_role(db_path, role): # This function retrieves all heroes from the "heroes" table in the SQLite database specified by db_path that have the specified role. The heroes are sorted by name in ascending order. The function returns a list of tuples, where each tuple contains the hero's name and level.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This retrieves info in the database
         cursor.execute(
             "SELECT name, level FROM heroes WHERE role = ? ORDER BY name ASC", (role,)
         )
@@ -44,26 +44,26 @@ def heroes_in_role(db_path, role): # This function retrieves all heroes from the
 
 def average_level(db_path): # This function calculates the average level of all heroes in the "heroes" table in the SQLite database specified by db_path. It executes a SQL query to compute the average of the level column. If there are no heroes in the table, it returns 0. The function returns the average level as a float.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This retrieves the Average level of the hereos in the database
         cursor.execute("SELECT AVG(level) FROM heroes")
         result = cursor.fetchone()[0]
         return result if result is not None else 0
 
 def count_by_role(db_path): # This function counts the number of heroes in each role in the "heroes" table in the SQLite database specified by db_path. It executes a SQL query that groups the heroes by their role and counts the number of heroes in each group. The function returns a dictionary where the keys are the roles and the values are the corresponding counts.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This counts the heroes by roles
         cursor.execute("SELECT role, COUNT(*) FROM heroes GROUP BY role")
         return dict(cursor.fetchall())
 
 def level_up(db_path, name): # This function increases the level of a specific hero in the "heroes" table in the SQLite database specified by db_path. It takes the hero's name as a parameter and executes a SQL query to increment the level of that hero by 1. The function commits the changes to the database.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This updates a hero's level according to the name
         cursor.execute("UPDATE heroes SET level = level + 1 WHERE name = ?", (name,))
         conn.commit()
 
 def retire(db_path, name): # This function removes a specific hero from the "heroes" table in the SQLite database specified by db_path. It takes the hero's name as a parameter and executes a SQL query to delete the hero with that name from the table. The function commits the changes to the database.
     with sqlite3.connect(db_path) as conn:
-        cursor = conn.cursor()
+        cursor = conn.cursor() # This deletes the specified hero the database
         cursor.execute("DELETE FROM heroes WHERE name = ?", (name,))
         conn.commit()
 
