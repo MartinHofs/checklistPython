@@ -2,20 +2,24 @@ import journal
 
 # add_entry
 def add_entry(path, place, gold):
+    # SKILL 1.1
     with open(path, "a") as newest_entry:
         newest_entry.write(f"{place},{gold}\n")
 
 # read_entries
 def read_entries(path):
     try:
-        with open(path, "r") as entry:
-            all_entries = []
-            for line in entry:
-                place, gold = line.strip().split(",")
-                all_entries.append((place, int(gold)))
-            return all_entries
-    except FileNotFoundError:
+        file = open(path, "r")
+    except FileNotFoundError: # SKILL 1.3
+        print("There's nothing in the Journal.")
         return []
+    else: # SKILL 1.4
+        all_entries = []
+        for line in file:
+            # SKILL 1.2
+            place, gold = line.strip().split(",")
+            all_entries.append((place, int(gold)))
+        return all_entries
 
 # total_gold
 def total_gold(path):
@@ -39,9 +43,7 @@ def adding_entry(path, location, loot):
 # view_entries - Original
 def view_entries(path):
     entry_list = journal.read_entries(path)
-    if not entry_list:
-        print("There's nothing in the Journal.")
-    else:
+    if entry_list:
         for i, (place, gold) in enumerate(entry_list, start=1):
             print(f"{i}. {place}, {gold}")
         total_loot = journal.total_gold(path)

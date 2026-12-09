@@ -1,3 +1,0 @@
-Puff Mines,15
-Iron Hold,40
-Slime Nest,5
