@@ -19,18 +19,18 @@ def main():
     # SKILL 3.4
     if len(sys.argv) < 2:
         print(USAGE)
-        return
+        sys.exit(1)
 
     com = sys.argv[1]
     if com not in COMMANDS:
         print(USAGE)
-        return
+        sys.exit(1)
 
     try:
         args = [int(arg) for arg in sys.argv[2:]]
     except ValueError:
         print(USAGE)
-        return
+        sys.exit(1)
 
     result = COMMANDS[com](*args)
     if com == "roll":
