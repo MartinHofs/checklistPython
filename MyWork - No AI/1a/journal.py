@@ -19,6 +19,7 @@ def read_entries(path):
             # SKILL 1.2
             place, gold = line.strip().split(",")
             all_entries.append((place, int(gold)))
+        file.close()
         return all_entries
 
 # total_gold

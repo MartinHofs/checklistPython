@@ -17,6 +17,7 @@ def create_table(db_path):
             """
         )
         c.commit()
+        c.close()
 
 # add_hero
 def add_hero(db_path, name, role, level):
@@ -26,6 +27,7 @@ def add_hero(db_path, name, role, level):
             "INSERT INTO heroes (name, role, level) VALUES (?, ?, ?)", (name, role, level) # SKILL 2.2
         )
         c.commit()
+        c.close()
 
 # heroes_by_level
 def heroes_by_level(db_path):
@@ -35,15 +37,17 @@ def heroes_by_level(db_path):
             "SELECT name, role, level FROM heroes ORDER BY level DESC, name ASC"
         )
         return cursor.fetchall()
+    c.close()
 
 # heroes_in_role
 def heroes_in_role(db_path, role):
     with sqlite3.connect(db_path) as c:
         cursor = c.cursor()
         cursor.execute(
-            "SELECT name, level, FROM heroes WHERE role = ? ORDER BY name ASC", (role,) # SKILL 2.3
+            "SELECT name, level FROM heroes WHERE role = ? ORDER BY name ASC", (role,) # SKILL 2.3
         )
         return cursor.fetchall()
+    c.close()
 
 # average_level
 def average_level(db_path):
@@ -51,6 +55,7 @@ def average_level(db_path):
         cursor = c.cursor()
         cursor.execute("SELECT AVG(level) FROM heroes") # SKILL 2.4
         result = cursor.fetchone()[0]
+        c.close()
         return result if result is not None else 0
 
 # count_by_role
@@ -59,6 +64,7 @@ def count_by_role(db_path):
         cursor = c.cursor()
         cursor.execute("SELECT role, COUNT(*) FROM heroes GROUP BY role") # SKILL 2.4
         return dict(cursor.fetchall())
+    c.close()
 
 # level_up
 def level_up(db_path, name):
@@ -66,13 +72,15 @@ def level_up(db_path, name):
         cursor = c.cursor()
         cursor.execute("UPDATE heroes SET level = level + 1 WHERE name = ?", (name,)) # SKILL 2.6
         c.commit()
+        c.close()
 
 # retire
 def retire(db_path, name):
     with sqlite3.connect(db_path) as c:
         cursor = c.cursor()
-        cursor.execute("DELETE FROM heroes SET WHERE name = ?", (name,)) # SKILL 2.6
+        cursor.execute("DELETE FROM heroes WHERE name = ?", (name,)) # SKILL 2.6
         c.commit()
+        c.close()
 
 # main
 def main(db_path="guild.db"):

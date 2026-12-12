@@ -23,7 +23,7 @@ class Creature:
 
     # Is Alive
     def is_alive(self):
-        return self.hp > 0
+        return self.health > 0
 
 # Goblin
 class Goblin(Creature): # SKILL 4.2

@@ -24,7 +24,7 @@ def find_room(cave, name):
         if found is not None:
             return found
     return None
-    # SKILL 5.4 - If the cave's name matches the name, it sends it all the way back to the Found value and sends it. Otherwise, it returnes None.
+    # SKILL 5.4 - If the cave's name matches the name, it sends it all the way back to the Found value and sends it. Otherwise, it returns None.
 
 # Depth
 def depth(cave):
@@ -54,10 +54,11 @@ CAVE_MAP = { # SKILL 5.5
 
 # Main
 def main():
+    room = find_room(CAVE_MAP, 'Hidden Vault')
     print("Rooms:", count_rooms(CAVE_MAP))
     print("Gold:", total_gold(CAVE_MAP))
     print("Depth:", depth(CAVE_MAP))
-    print(f"Found Room: {find_room(CAVE_MAP, 'Hidden Vault')['name']} with {find_room(CAVE_MAP, 'Hidden Vault')['gold']} gold")
+    print(f"Found Room: {room['name']} with {room['gold']} gold")
     print(f"Missing Room: {find_room(CAVE_MAP, '???')}")
 
 

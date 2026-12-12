@@ -2,13 +2,12 @@
 
 import sys
 
-from guildtools.dice import roll, roll_many
-from guildtools.loot import split_loot, bonus_gold
+from guildtools.dice import roll
+from guildtools.loot import split_loot
 
 # COMMANDS
 COMMANDS = {
     "roll": roll,
-    "many": roll_many,
     "split": split_loot,
     "today": lambda: __import__("datetime").date.today(), # SKILL 3.5
 }
